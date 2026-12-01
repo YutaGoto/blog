@@ -17,7 +17,6 @@ tags: ["game", "アイドルマスター", "学園アイドルマスター", "�
 - 学園アイドルマスター（学マス）｜君と出会い、夢に翔ける: https://gakuen.idolmaster-official.jp/
 
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">リーリヤさん! https://t.co/P9lg5dBWKZ</p>&mdash; .ごっち (@gggooottto) <a href="https://x.com/gggooottto/status/2063510049952284948?ref_src=twsrc%5Etfw">June 7, 2026</a></blockquote>
-<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 ## アイドル・プロデュース
 
@@ -28,6 +27,12 @@ tags: ["game", "アイドルマスター", "学園アイドルマスター", "�
 <img width="720" alt="通知表" src="/assets/images/posts/20261209-gakuen-idolmaster/result.png">
 
 (いつでもゲーム内通知表を見られるの知らなかった)
+
+## その他
+
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">鹿追のふたマス!!!!!! 来た!!!!!! https://t.co/RLXO0wkMug</p>&mdash; .ごっち (@gggooottto) <a href="https://x.com/gggooottto/status/2104476794082726310?ref_src=twsrc%5Etfw">September 28, 2026</a></blockquote>
+
+北海道帰省をしたついでに、鹿追のふたマスを見に行きました。そのくらいハマっています。
 
 ---
 

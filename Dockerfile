@@ -1,4 +1,4 @@
-FROM node:26.13.1 as base
+FROM node:26.14.0 as base
 WORKDIR /app
 COPY package.json ./
 COPY bun.lockb ./

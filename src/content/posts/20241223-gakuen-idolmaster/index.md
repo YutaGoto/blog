@@ -2,7 +2,7 @@
 title: 学園アイドルマスターでもプロデュース
 date: "2024-12-23T00:01:00.000Z"
 description: "学園アイドルマスターでもプロデュース"
-tags: ["game", "アイドルマスター", "アドベントカレンダー"]
+tags: ["game", "アイドルマスター", "学園アイドルマスター", "アドベントカレンダー"]
 ---
 
 <img width="320" alt="Gakuen Idolmaster Logo" src="/assets/images/posts/20241223-gakuen-idolmaster/logo.png">

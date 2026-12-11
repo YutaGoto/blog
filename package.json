@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.2",
     "@unocss/preset-mini": "^66.6.8",
     "@unocss/preset-typography": "^66.6.8",
     "@unocss/preset-wind4": "^66.6.8",
@@ -55,7 +56,7 @@
     "astro": "astro",
     "lint": "biome check ./ && biome lint ./",
     "format": "biome check --write --unsafe ./ && biome format --write ./",
-    "textlint": "textlint src/content/posts/202[1-9]**/*.md",
+    "textlint": "textlint src/content/posts/202[1-9]**/*.md && textlint --config .textlintrc.ai-writing.json \"src/content/posts/202[6-9]*/**/*.md\"",
     "typecheck": "astro check && tsc --noEmit",
     "test": "vitest run"
   }

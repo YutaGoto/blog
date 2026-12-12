@@ -57,6 +57,7 @@
     "format": "biome check --write --unsafe ./ && biome format --write ./",
     "textlint": "textlint src/content/posts/202[1-9]**/*.md",
     "typecheck": "astro check && tsc --noEmit",
+    "jev:search": "bun scripts/jev-search.ts",
     "test": "vitest run"
   }
 }

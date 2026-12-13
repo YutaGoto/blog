@@ -4,6 +4,7 @@ import { getCollection } from "astro:content"
 import ArticleCard from "@/components/ArticleCard.astro"
 import Bio from "@/components/Bio.astro"
 import Head from "@/components/Head.astro"
+import JevSearch from "@/components/JevSearch.astro"
 import Layout from "@/components/Layout.astro"
 import TagList from "@/components/TagList.astro"
 import Work from "@/components/Work.astro"
@@ -22,6 +23,7 @@ const gTagId = import.meta.env.PROD ? "G-WDXGRMPVMC" : "G-4ZQZQZQZQZ"
     <Layout>
       <div class="lg:flex lg:space-x-2">
         <div class="max-w-screen-2xl lg:w-64 lg:flex-grow">
+          {import.meta.env.DEV && <JevSearch />}
           {
             allPosts.map(post => {
               return <ArticleCard post={post} />

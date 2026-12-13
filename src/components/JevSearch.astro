@@ -1,0 +1,92 @@
+<section class="mb-4 rounded-xl bg-gray-50 p-4 shadow-lg @dark:bg-gray-800">
+  <h2 class="mb-2 text-xl font-bold">記事をキーワードで並び替え</h2>
+  <p class="mb-3 text-sm text-gray-600 @dark:text-gray-300">
+    検索語と記事のタイトル・説明・タグをTypeSafe APIに送信し、関連度順に並べます。
+    同じ検索語の結果は開発サーバー内にキャッシュします。
+  </p>
+  <form data-jev-search-form class="flex flex-col gap-2 sm:flex-row">
+    <label class="sr-only" for="jev-search-query">検索キーワード</label>
+    <input
+      id="jev-search-query"
+      name="query"
+      type="search"
+      maxlength="200"
+      placeholder="例: エンジニア"
+      required
+      class="min-w-0 flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-gray-900 @dark:border-gray-600 @dark:bg-gray-900 @dark:text-gray-100"
+    />
+    <button
+      type="submit"
+      class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"
+    >
+      検索
+    </button>
+  </form>
+  <p
+    class="mt-2 text-sm text-gray-600 @dark:text-gray-300"
+    data-jev-search-status
+    role="status"
+    aria-live="polite"
+  ></p>
+  <ol class="mt-3 space-y-2" data-jev-search-results></ol>
+</section>
+
+<script is:inline>
+  document.querySelectorAll("[data-jev-search-form]").forEach((form) => {
+    const input = form.querySelector('input[name="query"]')
+    const button = form.querySelector('button[type="submit"]')
+    const container = form.closest("section")
+    const status = container?.querySelector("[data-jev-search-status]")
+    const results = container?.querySelector("[data-jev-search-results]")
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault()
+
+      if (!input || !button || !status || !results) return
+
+      button.disabled = true
+      status.textContent = "記事を評価しています…"
+      results.replaceChildren()
+
+      try {
+        const response = await fetch("/__local/jev-search/api", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: input.value }),
+        })
+        const body = await response.json()
+
+        if (!response.ok) {
+          throw new Error(
+            body.error || `検索に失敗しました (${response.status})`,
+          )
+        }
+
+        status.textContent = `${body.total}件を評価しました。上位${body.results.length}件を表示します。${body.cached ? " (キャッシュ)" : ""}`
+
+        for (const result of body.results) {
+          const item = document.createElement("li")
+          const score = document.createElement("span")
+          const link = document.createElement("a")
+          const slug = result.slug
+            .split("/")
+            .map(encodeURIComponent)
+            .join("/")
+
+          score.className = "mr-2 inline-block min-w-14 text-sm text-gray-500"
+          score.textContent = result.score.toFixed(2)
+          link.href = `/posts/${slug}`
+          link.className = "text-blue-700 hover:underline @dark:text-blue-300"
+          link.textContent = result.title
+          item.append(score, link)
+          results.append(item)
+        }
+      } catch (error) {
+        status.textContent =
+          error instanceof Error ? error.message : "検索に失敗しました"
+      } finally {
+        button.disabled = false
+      }
+    })
+  })
+</script>

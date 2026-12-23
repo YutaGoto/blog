@@ -27,11 +27,12 @@ steps:
     args:
       - "-c"
       - |
-        if [ -f /workspace/status.txt ] && [ "$(cat /workspace/status.txt)" = "VULNERABILITIES_FOUND" ]; then
-          MSG="*ブログのコンテナイメージに脆弱性が検出されました！*\n\`\`\`\n$(cat /workspace/trivy-result.txt | head -n 20)\n\`\`\`"
+        if [ -f /workspace/status.txt ] && [ "$$(cat /workspace/status.txt)" = "VULNERABILITIES_FOUND" ]; then
+          # 変数MSGの定義と参照を $$ にしてエスケープ
+          $$MSG="*ブログのコンテナイメージに脆弱性が検出されました！*\n\`\`\`\n$$(cat /workspace/trivy-result.txt | head -n 20)\n\`\`\`"
 
           curl -X POST -H 'Content-type: application/json' \
-            --data "{\"text\": \"${MSG}\"}" \
+            --data "{\"text\": \"$${MSG}\"}" \
             $$SLACK_WEBHOOK_URL
         fi
 

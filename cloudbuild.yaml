@@ -1,20 +1,23 @@
 steps:
-  - name: "gcr.io/cloud-builders/docker"
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+    entrypoint: "sh"
     args:
-      [
-        "pull",
-        "asia-northeast1-docker.pkg.dev/yutagoto/cloud-run-source-deploy/blog/blog:latest",
-      ]
+      - "-c"
+      - |
+        gcloud artifacts docker images list asia-northeast1-docker.pkg.dev/yutagoto/cloud-run-source-deploy/blog/blog \
+          --sort-by=~CREATE_TIME --limit=1 --format="value(format('{0}@{1}', package, digest))" > /workspace/latest-image.txt
+
+        echo "スキャン対象のイメージを特定しました: $(cat /workspace/latest-image.txt)"
 
   - name: "aquasec/trivy:latest"
     entrypoint: "sh"
     args:
       - "-c"
       - |
-        # HIGHとCRITICAL（重大な脆弱性）のみをスキャンし、結果を出力
-        trivy image --severity HIGH,CRITICAL --format table --output /workspace/trivy-result.txt asia-northeast1-docker.pkg.dev/yutagoto/cloud-run-source-deploy/blog/blog:latest
+        LATEST_IMAGE=$(cat /workspace/latest-image.txt)
 
-        # 脆弱性が1件以上見つかったかを判定
+        trivy image --severity HIGH,CRITICAL --format table --output /workspace/trivy-result.txt "$$LATEST_IMAGE"
+
         if grep -q "Total: [1-9]" /workspace/trivy-result.txt; then
           echo "VULNERABILITIES_FOUND" > /workspace/status.txt
         else
@@ -28,7 +31,6 @@ steps:
       - "-c"
       - |
         if [ -f /workspace/status.txt ] && [ "$$(cat /workspace/status.txt)" = "VULNERABILITIES_FOUND" ]; then
-          # 変数MSGの定義と参照を $$ にしてエスケープ
           $$MSG="*ブログのコンテナイメージに脆弱性が検出されました！*\n\`\`\`\n$$(cat /workspace/trivy-result.txt | head -n 20)\n\`\`\`"
 
           curl -X POST -H 'Content-type: application/json' \

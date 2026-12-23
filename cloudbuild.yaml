@@ -1,0 +1,41 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "pull",
+        "asia-northeast1-docker.pkg.dev/yutagoto/cloud-run-source-deploy/blog/blog:latest",
+      ]
+
+  - name: "aquasec/trivy:latest"
+    entrypoint: "sh"
+    args:
+      - "-c"
+      - |
+        # HIGHとCRITICAL（重大な脆弱性）のみをスキャンし、結果を出力
+        trivy image --severity HIGH,CRITICAL --format table --output /workspace/trivy-result.txt asia-northeast1-docker.pkg.dev/yutagoto/cloud-run-source-deploy/blog/blog:latest
+
+        # 脆弱性が1件以上見つかったかを判定
+        if grep -q "Total: [1-9]" /workspace/trivy-result.txt; then
+          echo "VULNERABILITIES_FOUND" > /workspace/status.txt
+        else
+          echo "SAFE" > /workspace/status.txt
+        fi
+
+  - name: "gcr.io/cloud-builders/curl"
+    entrypoint: "sh"
+    secretEnv: ["SLACK_WEBHOOK_URL"]
+    args:
+      - "-c"
+      - |
+        if [ -f /workspace/status.txt ] && [ "$(cat /workspace/status.txt)" = "VULNERABILITIES_FOUND" ]; then
+          MSG="*ブログのコンテナイメージに脆弱性が検出されました！*\n\`\`\`\n$(cat /workspace/trivy-result.txt | head -n 20)\n\`\`\`"
+
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\": \"${MSG}\"}" \
+            $$SLACK_WEBHOOK_URL
+        fi
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/yutagoto/secrets/slack-webhook-url/versions/latest
+      env: "SLACK_WEBHOOK_URL"

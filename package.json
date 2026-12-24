@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.2",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@unocss/preset-mini": "^66.6.8",
     "@unocss/preset-typography": "^66.6.8",
     "@unocss/preset-wind4": "^66.6.8",

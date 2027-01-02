@@ -34,7 +34,7 @@
     "stylelint-config-standard": "^41.0.0",
     "textlint": "^16.0.0",
     "textlint-rule-preset-ja-spacing": "^3.0.0",
-    "textlint-rule-preset-ja-technical-writing": "^12.0.0",
+    "textlint-rule-preset-ja-technical-writing": "^13.0.0",
     "textlint-rule-preset-japanese": "^10.0.3",
     "ts-node": "^10.9.1",
     "typescript": "^7.0.0",
